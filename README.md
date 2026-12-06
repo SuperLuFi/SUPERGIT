@@ -1,4 +1,4 @@
-# Zip2Git (reconstructed source)
+# SuperGit (reconstructed source)
 
 Android app for syncing a ZIP archive, folder, or selected files to a GitHub repository.
 
