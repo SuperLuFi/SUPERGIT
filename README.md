@@ -1,47 +1,33 @@
-# SuperGit (reconstructed source)
+# SUPERGIT
 
-Android app for syncing a ZIP archive, folder, or selected files to a GitHub repository.
+**ZIP · SYNC · COMMIT** — Android app for uploading ZIP archives, folders, or selected files to GitHub.
 
-## Upload architecture
+## Features
+- Authenticated repository picker (public/private) and branch selection
+- ZIP, folder, and multi-file source selection
+- Optional root-folder stripping for ZIP archives
+- Normal sync and destructive Mirror Sync mode
+- Optional junk-file filtering
+- One Git commit per sync and pack-based push through Eclipse JGit
+- Direct commit/repository link with copy action
+- Encrypted local token storage
+- AMOLED black + neon magenta Compose UI and custom launcher icon
 
-The original source ZIP was a small starter implementation that used the GitHub REST Git Data API and created one `/git/blobs` request per file. This reconstruction switches the transfer layer to Eclipse JGit:
-
-1. Validate repository access with the GitHub API.
-2. Discover remote branches with Git smart HTTP.
-3. Shallow-clone the selected/default branch (depth 1) to avoid downloading unnecessary history, or initialize an empty local repository.
-4. Write selected archive/folder files into a temporary working tree.
-5. Optionally mirror the source by deleting files absent from the archive.
-6. Stage and create one local Git commit.
-7. Push the branch using JGit's pack-based Git transport.
-
-This is why it can reduce request overhead substantially for archives containing many files. Actual speed still depends on archive size, compression, network speed, repository history, and GitHub's processing time.
-
-## Security and behavior
-
-- GitHub token is stored with AndroidX EncryptedSharedPreferences.
-- Token is sent only to `api.github.com` / `github.com` for authentication.
-- No third-party relay service is used by this implementation.
-- Temporary clone/working-tree data is removed after each operation.
-- Mirror sync is destructive inside the selected target folder: files missing from the source are deleted from that folder in the repository.
-- Junk filtering excludes `.DS_Store`, `Thumbs.db`, `desktop.ini`, `._*`, `__MACOSX`, `.gradle`, `node_modules`, and `build` paths.
+## App identity
+- Application ID: `com.superlufi.supergit`
+- Namespace: `com.superlufi.supergit`
+- Display name: `SUPERGIT`
 
 ## Build
-
-Open this folder in Android Studio, or run:
+Open this project in Android Studio with JDK 17 and Android SDK installed, or run:
 
 ```bash
 gradle assembleDebug --no-daemon
 ```
 
-The included GitHub Actions workflow also builds a debug APK on push or manual dispatch.
+GitHub Actions builds `SUPERGIT-debug` on push or manual dispatch.
 
-## Important reconstruction note
+## Important
+Mirror Sync deletes files in the selected destination that are not present in the uploaded source. Review the destination and selected folder before enabling it.
 
-This is a behavioral reconstruction from the supplied APK, not the original developer's exact source. The APK is compiled and its application classes are obfuscated, so exact source names/comments/layout code cannot be recovered byte-for-byte. The icon is copied from the supplied APK package. The UI intentionally omits ad/loader decoration and keeps the operational controls visible.
-
-## Repository picker and commit link
-
-- Enter a GitHub Personal Access Token, then tap **Muat Repository**.
-- Select an accessible repository from **Pilih Repo**. The list is loaded from GitHub's authenticated `/user/repos` API, sorted by most recently updated, with up to 1,000 repositories.
-- After a successful push, the result card shows **Buka Commit** with the commit URL and a **Salin Link** action. If no changes were necessary, it links to the target branch instead.
-- The token is sent directly to GitHub over HTTPS and is not sent to a third-party service.
+This is a behavioral reconstruction, not the original app developer's exact source.

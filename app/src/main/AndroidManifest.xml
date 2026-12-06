@@ -6,10 +6,10 @@
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
-        android:label="Zip2Git"
+        android:label="SUPERGIT"
         android:supportsRtl="true"
         android:usesCleartextTraffic="false"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        android:theme="@style/Theme.SUPERGIT">
         <activity
             android:name=".MainActivity"
             android:exported="true">

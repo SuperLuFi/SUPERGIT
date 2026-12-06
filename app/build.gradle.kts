@@ -4,15 +4,15 @@ plugins {
 }
 
 android {
-    namespace = "com.zip2git"
+    namespace = "com.superlufi.supergit"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.zip2git"
+        applicationId = "com.superlufi.supergit"
         minSdk = 32
         targetSdk = 34
         versionCode = 20
-        versionName = "1.19-rebuild"
+        versionName = "1.0.0"
     }
 
     buildTypes {

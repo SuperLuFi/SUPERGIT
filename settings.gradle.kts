@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Zip2Repo"
+rootProject.name = "SUPERGIT"
 include(":app")

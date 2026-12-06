@@ -1,4 +1,4 @@
-package com.zip2git
+package com.superlufi.supergit
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -29,12 +29,14 @@ import androidx.compose.material.icons.filled.InsertDriveFile
 import androidx.compose.material.icons.filled.Upload
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -53,6 +55,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.Color
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
 import kotlinx.coroutines.Dispatchers
@@ -64,7 +67,24 @@ import java.util.zip.ZipInputStream
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { MaterialTheme { Surface(Modifier.fillMaxSize()) { Zip2GitScreen() } } }
+        setContent {
+            val colors = darkColorScheme(
+                primary = Color(0xFFFF2DB2),
+                onPrimary = Color.White,
+                secondary = Color(0xFFFF69C9),
+                background = Color(0xFF000000),
+                onBackground = Color(0xFFF7F4F8),
+                surface = Color(0xFF09090D),
+                onSurface = Color(0xFFF7F4F8),
+                surfaceVariant = Color(0xFF17131A),
+                onSurfaceVariant = Color(0xFFD0C5D1),
+                outline = Color(0xFF493443),
+                error = Color(0xFFFF667A)
+            )
+            MaterialTheme(colorScheme = colors) {
+                Surface(Modifier.fillMaxSize(), color = Color.Black) { SuperGitScreen() }
+            }
+        }
     }
 }
 
@@ -80,7 +100,7 @@ private fun securePreferences(context: Context): SharedPreferences {
         .build()
     return EncryptedSharedPreferences.create(
         context,
-        "zip2git_credentials",
+        "supergit_credentials",
         masterKey,
         EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
         EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
@@ -188,11 +208,11 @@ private fun walkFolder(
 }
 
 @Composable
-private fun Zip2GitScreen() {
+private fun SuperGitScreen() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val credentials = remember { securePreferences(context) }
-    val settings = remember { context.getSharedPreferences("zip2git_settings", Context.MODE_PRIVATE) }
+    val settings = remember { context.getSharedPreferences("supergit_settings", Context.MODE_PRIVATE) }
 
     var token by remember { mutableStateOf(credentials.getString("token", "") ?: "") }
     var repo by remember { mutableStateOf(settings.getString("repo", "") ?: "") }
@@ -204,7 +224,7 @@ private fun Zip2GitScreen() {
     val uriHandler = LocalUriHandler.current
     var branch by remember { mutableStateOf(settings.getString("branch", "") ?: "") }
     var targetFolder by remember { mutableStateOf(settings.getString("target_folder", "") ?: "") }
-    var commitMessage by remember { mutableStateOf("Sync archive with repository") }
+    var commitMessage by remember { mutableStateOf("Update from SUPERGIT") }
     var stripRoot by remember { mutableStateOf(settings.getBoolean("strip_root", true)) }
     var mirrorSync by remember { mutableStateOf(settings.getBoolean("mirror_sync", false)) }
     var excludeJunk by remember { mutableStateOf(settings.getBoolean("exclude_junk", true)) }
@@ -241,16 +261,16 @@ private fun Zip2GitScreen() {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Image(painterResource(R.mipmap.ic_launcher), contentDescription = "Zip2Git", modifier = Modifier.height(54.dp))
+            Image(painterResource(R.mipmap.ic_launcher), contentDescription = "SUPERGIT", modifier = Modifier.height(54.dp))
             Column {
-                Text("Zip2Git", style = MaterialTheme.typography.headlineSmall)
-                Text("Direct archive to GitHub repository", style = MaterialTheme.typography.bodySmall)
+                Text("SUPERGIT", style = MaterialTheme.typography.headlineSmall, color = Color(0xFFFF2DB2))
+                Text("ZIP  ·  SYNC  ·  COMMIT", style = MaterialTheme.typography.bodySmall, color = Color(0xFFBDA7B8))
             }
         }
 
-        Card(Modifier.fillMaxWidth()) {
+        Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Color(0xFF101014))) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("GitHub", style = MaterialTheme.typography.titleMedium)
+                Text("AKUN GITHUB", style = MaterialTheme.typography.titleMedium, color = Color(0xFFFF69C9))
                 OutlinedTextField(
                     value = token, onValueChange = { token = it }, label = { Text("Personal access token") },
                     visualTransformation = PasswordVisualTransformation(), singleLine = true, modifier = Modifier.fillMaxWidth()
@@ -294,7 +314,7 @@ private fun Zip2GitScreen() {
                                     },
                                     onClick = {
                                         repo = item.fullName
-                                        if (branch.isBlank()) branch = item.defaultBranch
+                                        branch = item.defaultBranch
                                         lastCommitUrl = ""
                                         repoMenuExpanded = false
                                     }
@@ -319,9 +339,9 @@ private fun Zip2GitScreen() {
             }
         }
 
-        Card(Modifier.fillMaxWidth()) {
+        Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Color(0xFF101014))) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Sumber", style = MaterialTheme.typography.titleMedium)
+                Text("SUMBER UPLOAD", style = MaterialTheme.typography.titleMedium, color = Color(0xFFFF69C9))
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = { zipPicker.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream")) }, modifier = Modifier.weight(1f)) {
                         androidx.compose.material3.Icon(Icons.Default.Archive, contentDescription = null)
@@ -346,7 +366,7 @@ private fun Zip2GitScreen() {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = mirrorSync, onCheckedChange = { mirrorSync = it })
                     Column {
-                        Text("Mirror sync")
+                        Text("Mirror Sync", color = Color(0xFFFF69C9))
                         Text("Hapus file di tujuan yang tidak ada di sumber", style = MaterialTheme.typography.bodySmall)
                     }
                 }
@@ -421,9 +441,9 @@ private fun Zip2GitScreen() {
 
         if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
         if (lastCommitUrl.isNotBlank()) {
-            Card(Modifier.fillMaxWidth()) {
+            Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Color(0xFF101014))) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("Hasil GitHub", style = MaterialTheme.typography.titleMedium)
+                    Text("HASIL UPLOAD", style = MaterialTheme.typography.titleMedium, color = Color(0xFFFF69C9))
                     Text(
                         if (lastCommitUrl.contains("/commit/")) "Commit berhasil dibuat" else "Repository sudah sama dengan sumber",
                         style = MaterialTheme.typography.bodyMedium
@@ -443,8 +463,8 @@ private fun Zip2GitScreen() {
         }
         if (logs.isNotEmpty()) {
             HorizontalDivider()
-            Text("Aktivitas", style = MaterialTheme.typography.titleMedium)
-            Card(Modifier.fillMaxWidth()) {
+            Text("LOG PROSES", style = MaterialTheme.typography.titleMedium, color = Color(0xFFFF69C9))
+            Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Color(0xFF101014))) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     logs.takeLast(18).forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
                 }

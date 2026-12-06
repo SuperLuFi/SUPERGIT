@@ -1,4 +1,4 @@
-package com.zip2git
+package com.superlufi.supergit
 
 import okhttp3.OkHttpClient
 import okhttp3.Request

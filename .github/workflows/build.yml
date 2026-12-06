@@ -1,4 +1,4 @@
-name: Build APK
+name: SUPERGIT Android Build
 
 on:
   push:
@@ -19,5 +19,5 @@ jobs:
       - run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: Zip2Repo-debug
+          name: SUPERGIT-debug
           path: app/build/outputs/apk/debug/*.apk

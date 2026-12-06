@@ -1,4 +1,4 @@
-package com.zip2git
+package com.superlufi.supergit
 
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -111,7 +111,7 @@ class GitHubUploader(
             throw UploadException("Nama branch tidak valid")
         }
 
-        val workDir = File(cacheDir, "zip2git-work-${System.currentTimeMillis()}")
+        val workDir = File(cacheDir, "supergit-work-${System.currentTimeMillis()}")
         if (!workDir.mkdirs()) throw UploadException("Tidak bisa membuat folder kerja sementara")
         var git: Git? = null
 
@@ -208,9 +208,9 @@ class GitHubUploader(
             }
 
             log("Membuat satu commit untuk seluruh perubahan...")
-            val identity = PersonIdent("Zip2Git", "zip2git@users.noreply.github.com")
+            val identity = PersonIdent("SUPERGIT", "supergit@users.noreply.github.com")
             val commit = repoGit.commit()
-                .setMessage(message.trim().ifBlank { "Sync archive with repository" })
+                .setMessage(message.trim().ifBlank { "Update from SUPERGIT" })
                 .setAuthor(identity)
                 .setCommitter(identity)
                 .call()
