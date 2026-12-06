@@ -136,7 +136,8 @@ class GitHubUploader(
                     .setURI(remoteUrl)
                     .setDirectory(workDir)
                     .setBranch(checkoutBranch)
-                    .setSingleBranch(true)
+                    .setBranchesToClone(listOf("refs/heads/$checkoutBranch"))
+                    .setCloneAllBranches(false)
                     .setDepth(1)
                     .setCredentialsProvider(credentials)
                     .call()
@@ -191,14 +192,16 @@ class GitHubUploader(
             }
 
             log("Menyusun perubahan Git...")
-            git.add().addFilepattern(".").call()
-            val status = git.status().call()
-            if (status.missing().isNotEmpty()) {
-                val rm = git.rm()
-                status.missing().forEach { rm.addFilepattern(it) }
+            val repoGit: Git = git ?: throw UploadException("Git repository lokal tidak tersedia")
+            repoGit.add().addFilepattern(".").call()
+            val status = repoGit.status().call()
+            val missingFiles = status.missing.toList()
+            if (missingFiles.isNotEmpty()) {
+                val rm = repoGit.rm()
+                missingFiles.forEach { path -> rm.addFilepattern(path) }
                 rm.call()
             }
-            val afterStage = git.status().call()
+            val afterStage = repoGit.status().call()
             if (afterStage.isClean) {
                 log("Tidak ada perubahan. Repository sudah sama dengan ZIP.")
                 return "https://github.com/$repo/tree/$targetBranch"
@@ -206,14 +209,14 @@ class GitHubUploader(
 
             log("Membuat satu commit untuk seluruh perubahan...")
             val identity = PersonIdent("Zip2Git", "zip2git@users.noreply.github.com")
-            val commit = git.commit()
+            val commit = repoGit.commit()
                 .setMessage(message.trim().ifBlank { "Sync archive with repository" })
                 .setAuthor(identity)
                 .setCommitter(identity)
                 .call()
 
             log("Mengirim Git pack ke GitHub...")
-            val results = git.push()
+            val results = repoGit.push()
                 .setRemote("origin")
                 .setRefSpecs(RefSpec("refs/heads/$targetBranch:refs/heads/$targetBranch"))
                 .setCredentialsProvider(credentials)
