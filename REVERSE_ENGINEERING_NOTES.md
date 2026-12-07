@@ -10,6 +10,13 @@ SUPERGIT is an Android client for syncing ZIP archives, folders, or selected fil
 - Optional Mirror Sync deletes files missing from the selected source within the target folder. Treat this option as destructive.
 - Temporary working data is removed after each operation.
 
+## v1.1.0 flow (two-stage)
+
+1. `GitHubUploader.prepare()` — check repo/permission, shallow clone (or init), extract source into a temp working tree, apply Mirror Sync, stage, then read `git status` to build the added/modified/deleted preview. Nothing is sent to GitHub.
+2. `GitHubUploader.push()` — re-check the remote branch head against the head seen in step 1 (abort with "Repository berubah" if different), one commit, pack push. The temp tree is always deleted.
+
+Known limitation: staging uses `git add .`, so a `.gitignore` already in the repo can silently skip matching incoming files (Zip2Git's REST tree API does not).
+
 ## UI and identity
 
 - App label: SUPERGIT
@@ -29,4 +36,4 @@ Open in Android Studio or run `gradle assembleDebug --no-daemon` with JDK 17 and
 
 ## Verification status
 
-Source package and resource identities have been migrated. Build verification must be performed in Android Studio or GitHub Actions with Android SDK and Gradle dependencies available.
+v1.1.0 code was written without an Android SDK and has NOT been compiled or run. Source package and resource identities have been migrated. Build verification must be performed in Android Studio or GitHub Actions with Android SDK and Gradle dependencies available.

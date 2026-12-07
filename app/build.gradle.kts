@@ -11,8 +11,8 @@ android {
         applicationId = "com.superlufi.supergit"
         minSdk = 32
         targetSdk = 34
-        versionCode = 20
-        versionName = "1.0.0"
+        versionCode = 21
+        versionName = "1.1.0"
     }
 
     buildTypes {
