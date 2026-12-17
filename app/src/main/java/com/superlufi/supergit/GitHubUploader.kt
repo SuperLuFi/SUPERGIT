@@ -1,3 +1,4 @@
+// FILE: GitHubUploader.kt | ROLE: logika sync. prepare()=clone+bandingkan (tanpa ubah GitHub), push()=commit+push pack. Error -> mapError()
 package com.superlufi.supergit
 
 import okhttp3.OkHttpClient
@@ -289,7 +290,7 @@ internal class GitHubUploader(
             checkCancelled()
 
             progress(SyncStep.COMMIT, "Membuat commit...")
-            val identity = PersonIdent("SUPERGIT", "supergit@users.noreply.github.com")
+            val identity = PersonIdent(COMMIT_AUTHOR_NAME, COMMIT_AUTHOR_EMAIL) // lihat Identity.kt
             val commit = plan.git.commit()
                 .setMessage(message.trim().ifBlank { "Update from SUPERGIT" })
                 .setAuthor(identity).setCommitter(identity).call()

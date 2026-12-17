@@ -1,3 +1,4 @@
+// FILE: MainActivity.kt | ROLE: seluruh UI (Compose) + state; 1 composable besar SuperGitScreen. Navigasi bagian: grep '\[UI:'
 package com.superlufi.supergit
 
 import android.content.ClipData
@@ -102,6 +103,8 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
+// [STATE] Phase: IDLE -> WORKING -> PREVIEW -> WORKING -> DONE (error -> IDLE)
 
 private enum class Phase { IDLE, WORKING, PREVIEW, DONE }
 
@@ -228,6 +231,7 @@ private fun SuperGitScreen() {
     val isFiles = source is UploadSource.Files
     val busy = phase == Phase.WORKING
 
+    // [UI:ERROR_DIALOG] dialog error umum
     errorDialog?.let { (title, message) ->
         AlertDialog(
             onDismissRequest = { errorDialog = null },
@@ -250,6 +254,7 @@ private fun SuperGitScreen() {
             }
         }
 
+        // [UI:AKUN] token, repo, branch (+ tombol Uji Token & Muat Repo)
         SectionCard("AKUN GITHUB") {
             OutlinedTextField(
                 value = token, onValueChange = { token = it }, label = { Text("Personal access token") },
@@ -363,6 +368,7 @@ private fun SuperGitScreen() {
             )
         }
 
+        // [UI:SUMBER] pilih ZIP/folder/file + opsi mirror/junk/strip root
         SectionCard("SUMBER UPLOAD") {
             Text("Pilih ZIP, folder proyek, atau file kode dari perangkat.", style = MaterialTheme.typography.bodySmall)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -397,6 +403,7 @@ private fun SuperGitScreen() {
             ) { excludeJunk = it }
         }
 
+        // [UI:AKSI] tombol sesuai Phase: IDLE/DONE=Bandingkan, WORKING=Batal, PREVIEW=Push (panggil GitHubUploader.prepare/push)
         // ---- Tombol aksi ----
         when (phase) {
             Phase.IDLE, Phase.DONE -> Button(
@@ -521,6 +528,7 @@ private fun SuperGitScreen() {
             }
         }
 
+        // [UI:PRATINJAU] daftar file added/modified/deleted
         // ---- Pratinjau perubahan ----
         val p = plan
         if (phase == Phase.PREVIEW && p != null) {
@@ -563,6 +571,7 @@ private fun SuperGitScreen() {
             }
         }
 
+        // [UI:HASIL] commit sukses: salin/bagikan/buka
         // ---- Hasil ----
         val r = result
         if (phase == Phase.DONE && r != null) {
@@ -588,6 +597,7 @@ private fun SuperGitScreen() {
             }
         }
 
+        // [UI:RIWAYAT] 10 push terakhir (RecentPushStore di Models.kt)
         // ---- Riwayat ----
         if (recent.isNotEmpty()) {
             SectionCard("RIWAYAT PUSH TERBARU") {
@@ -615,6 +625,7 @@ private fun SuperGitScreen() {
             }
         }
 
+        // [UI:PRIVASI] teks statis
         SectionCard("PRIVASI & KEAMANAN") {
             Text("1. Koneksi langsung: semua request hanya antara perangkat Anda dan GitHub.", style = MaterialTheme.typography.bodySmall)
             Text("2. Tanpa relay cloud: kode, token, dan analitik tidak dikirim ke server pihak ketiga.", style = MaterialTheme.typography.bodySmall)

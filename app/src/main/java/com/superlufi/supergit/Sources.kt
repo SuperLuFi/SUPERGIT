@@ -1,3 +1,4 @@
+// FILE: Sources.kt | ROLE: baca sumber (ZIP/folder/file), validasi path ZIP (anti zip-slip), parseRepoInput()
 package com.superlufi.supergit
 
 import android.content.Context

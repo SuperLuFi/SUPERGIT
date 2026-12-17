@@ -1,3 +1,4 @@
+// FILE: Models.kt | ROLE: enum SyncStep/ChangeStatus, data class hasil, RecentPushStore (riwayat di SharedPreferences)
 package com.superlufi.supergit
 
 import org.json.JSONArray

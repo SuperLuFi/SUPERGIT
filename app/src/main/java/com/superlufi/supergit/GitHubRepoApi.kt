@@ -1,3 +1,4 @@
+// FILE: GitHubRepoApi.kt | ROLE: REST API ringan: validateToken(), listRepositories(), listBranches(), isValidTokenFormat()
 package com.superlufi.supergit
 
 import okhttp3.OkHttpClient

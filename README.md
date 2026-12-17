@@ -44,3 +44,5 @@ Mirror Sync deletes files in the selected destination that are not present in th
 Fitur Zip2Git yang sengaja tidak ditiru: iklan AdMob, video reward sebelum push, dan pemeriksaan lisensi Play.
 
 This is a behavioral reconstruction, not the original app developer's exact source.
+
+Baca `AGENTS.md` dulu bila kamu AI/agen kode.
